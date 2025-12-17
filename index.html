@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graduation Invitation – Beffin</title>
+
+<style>
+body{
+  margin:0;
+  font-family: "Georgia", serif;
+  background:#f6f7f2;
+  color:#1f3d2b;
+  text-align:center;
+}
+
+.section{
+  max-width:600px;
+  margin:30px auto;
+  background:#fff;
+  border:2px solid #c9a227;
+  border-radius:12px;
+  padding:25px;
+}
+
+.hero img{
+  width: 140px;
+  height: 140px;
+ 
+  object-fit: cover;        /* fills circle */
+  object-position: center 10%; /* move face into view */
+ 
+}
+
+
+
+
+
+h1{
+  margin:15px 0 5px;
+}
+
+.subtitle{
+  font-style:italic;
+  color:#567c63;
+}
+
+.countdown{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.time-box{
+  flex:1;
+  border:2px solid #c9a227;
+  border-radius:12px;
+  padding:10px;
+}
+
+.time-box span{
+  font-size:26px;
+  font-weight:bold;
+  display:block;
+}
+
+.map iframe{
+  width:100%;
+  height:300px;
+  border:0;
+  border-radius:12px;
+}
+
+.btn{
+  display:block;
+  margin:15px auto;
+  padding:14px;
+  width:80%;
+  background:#c9a227;
+  color:#000;
+  font-weight:bold;
+  text-decoration:none;
+  border-radius:10px;
+}
+ .name{
+      display:block;
+      font-family:'Libre Baskerville', serif;
+      font-size:40px;
+      font-weight:700;
+      margin-top:6px;
+      color:#1f4f3b;
+    }
+     .script-title{
+      font-style:italic;
+      color:#c9a227;
+      font-size:26px;
+      margin-bottom:25px;
+    }
+    .detail-block{
+      margin:22px 0;
+    }
+    .card{
+      max-width:420px;
+      margin:30px auto;
+      background:#fff;
+      border:2px solid #c9a227;
+      padding:30px 25px;
+    }
+ 
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <img src="beffin.jpg" alt="Beffin Graduation">
+  <h1>🎓 Graduation Ceremony</h1>
+  <p class="subtitle">
+     
+
+
+<!-- EVENT DETAILS -->
+  
+ <div class="card">
+    <strong>With hearts full of gratitude and joy,</strong><br>
+      we warmly invite you to join us<br>
+      in celebrating the graduation of
+      <span class="name">Beffin</span>
+    </p>
+</p>
+
+ <h2 class="script-title">Event Details</h2>
+
+    <div class="detail-block">
+      <span class="label">DATE</span>
+      <h3 class="day">Friday</h3>
+      <h1 class="date">December 19th</h1>
+    </div>
+
+    <div class="detail-block">
+      <span class="label">TIME</span>
+      <h1 class="time">1:00 PM</h1>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="detail-block">
+      <span class="label">VENUE</span>
+      <h1 class="venue">Ambo Gardens</h1>
+      <p class="location">Lavington, Nairobi</p>
+    </div>
+</div>
+<!-- COUNTDOWN -->
+<div class="section">
+  <h2>Counting Down</h2>
+  <div class="countdown">
+    <div class="time-box"><span id="days">0</span>DAYS</div>
+    <div class="time-box"><span id="hours">0</span>HRS</div>
+    <div class="time-box"><span id="mins">0</span>MINS</div>
+    <div class="time-box"><span id="secs">0</span>SECS</div>
+  </div>
+</div>
+
+
+<!-- LOCATION -->
+<div class="section map">
+  <h2>Location</h2>
+  <iframe
+    src="https://www.google.com/maps?q=Ambo+Gardens+Lavington&output=embed"
+    loading="lazy">
+  </iframe>
+
+  <a class="btn"
+     href="https://maps.google.com/?q=Ambo+Gardens+Lavington"
+     target="_blank">
+     📍 Open in Google Maps
+  </a>
+</div>
+
+<!-- RSVP -->
+<div class="section">
+  <h2>RSVP</h2>
+  <a class="btn"
+     href="https://wa.me/254758164073?text=Hello%20I%20confirm%20attendance%20for%20Beffin's%20Graduation"
+     target="_blank">
+     ✅ Confirm Attendance
+  </a>
+</div>
+
+<script>
+const eventDate = new Date("Dec 19, 2025 13:00:00").getTime();
+
+setInterval(()=>{
+  const now = new Date().getTime();
+  const diff = eventDate - now;
+
+  if(diff < 0) return;
+
+  document.getElementById("days").innerText =
+    Math.floor(diff / (1000*60*60*24));
+  document.getElementById("hours").innerText =
+    Math.floor((diff/(1000*60*60))%24);
+  document.getElementById("mins").innerText =
+    Math.floor((diff/(1000*60))%60);
+  document.getElementById("secs").innerText =
+    Math.floor((diff/1000)%60);
+},1000);
+</script>
+
+</body>
+</html>
